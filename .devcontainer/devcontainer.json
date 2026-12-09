@@ -1,29 +1,31 @@
 {
   "name": "MkDocs-VSCode",
-  "dockerFile": "Dockerfile",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
   "customizations": {
     "vscode": {
-      // Set *default* container specific settings.json values on container create.
-      "settings": {
-        "terminal.integrated.shell.linux": "/bin/bash",
-        "debug.javascript.usePreview": false
-      },
       // Add the IDs of extensions you want installed when the container is created.
       "extensions": [
         "yzhang.markdown-all-in-one",
         "redhat.vscode-yaml",
         "shardulm94.trailing-spaces",
-        "oderwat.indent-rainbow",
-        "msjsdiag.debugger-for-chrome"
-      ],
-    },
+        "oderwat.indent-rainbow"
+      ]
+    }
   },
-  // Use 'forwardPorts' to make a list of ports inside the container available locally.
-  "forwardPorts": [
-    8000
+  // Publish the port with Docker instead of 'forwardPorts': VS Code's port forwarding
+  // sometimes truncates responses from 'mkdocs serve', which breaks the page's scripts.
+  // Bound to 127.0.0.1 so the site is reachable from this machine only.
+  "appPort": [
+    "127.0.0.1:8000:8000"
   ],
-  // Use 'postCreateCommand' to run commands after the container is created.
-  "postCreateCommand": "pip3 install -r .devcontainer/requirements.txt"
-  // Uncomment to connect as a non-root user. See https://aka.ms/vscode-remote/containers/non-root.
-  //"remoteUser": "vscode"
+  "portsAttributes": {
+    "8000": {
+      "label": "mkdocs serve",
+      "onAutoForward": "ignore"
+    }
+  }
+  // Python packages in requirements.txt are installed at image build time (see Dockerfile).
+  // Rebuild the container after editing requirements.txt.
 }

@@ -7,7 +7,9 @@
             "label": "mkdocs-serve",
             "type": "shell",
             "isBackground": true,
-            "command": "mkdocs serve",
+            // Listen on all interfaces inside the container so the port published
+            // by Docker (see devcontainer.json 'appPort') can reach the server.
+            "command": "mkdocs serve -a 0.0.0.0:8000",
             "problemMatcher": {
                 "owner": "custom",
                 "pattern": {
