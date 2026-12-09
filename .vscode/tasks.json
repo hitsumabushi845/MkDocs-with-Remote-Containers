@@ -23,9 +23,34 @@
             }
         },
         {
+            // Starts 'mkdocs serve', then opens the site in VS Code's Simple Browser.
+            // Run it with 'Tasks: Run Build Task' (Cmd/Ctrl + Shift + B).
+            // The command itself is empty: resolving the input below is what opens the browser.
+            "label": "mkdocs-preview",
+            "type": "shell",
+            "command": "${input:openSimpleBrowser}",
+            "dependsOn": [
+                "mkdocs-serve"
+            ],
+            "problemMatcher": [],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        },
+        {
             "label": "mkdocs-stop",
             "type": "shell",
             "command": "${command:workbench.action.terminal.kill}"
+        }
+    ],
+    "inputs": [
+        {
+            "id": "openSimpleBrowser",
+            "type": "command",
+            "command": "simpleBrowser.show",
+            // Must be a string: 'args' is passed to the command as one argument, not spread.
+            "args": "http://127.0.0.1:8000"
         }
     ]
 }
