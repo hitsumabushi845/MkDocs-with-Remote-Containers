@@ -1,4 +1,4 @@
-FROM python:3.13.18-slim-bookworm
+FROM python:3.15.3-slim-bookworm
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends git \
